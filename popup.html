@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>Webinar → PDF</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="head">
+      <div class="brand">
+        <span class="brand-dot" id="brandDot"></span>
+        <span>Webinar&nbsp;→&nbsp;PDF</span>
+      </div>
+      <div class="tab-title" id="tabTitle">…</div>
+    </header>
+
+    <section class="panel">
+      <div class="timer" id="timer">00:00</div>
+      <div class="metrics">
+        <div class="metric"><b id="frames">0</b><span>кадров</span></div>
+        <div class="metric"><b id="size">0,0 МБ</b><span>в памяти</span></div>
+        <div class="metric"><b id="skipped">0</b><span>дублей</span></div>
+      </div>
+      <div class="thumb-wrap" id="thumbWrap" hidden>
+        <img id="thumb" alt="Последний кадр" />
+        <span class="thumb-label">последний кадр</span>
+      </div>
+    </section>
+
+    <button id="toggle" class="primary" type="button">Начать запись</button>
+    <div id="message" class="message" hidden></div>
+
+    <details class="settings" id="settingsBox">
+      <summary>Настройки</summary>
+      <div class="grid">
+        <label>
+          Интервал, сек
+          <select id="intervalSec">
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="5">5</option>
+            <option value="10">10</option>
+            <option value="15">15</option>
+            <option value="30">30</option>
+          </select>
+        </label>
+        <label>
+          Ширина кадра, px
+          <select id="maxWidth">
+            <option value="1280">1280</option>
+            <option value="1600">1600</option>
+            <option value="1920">1920</option>
+            <option value="2560">2560</option>
+          </select>
+        </label>
+        <label>
+          Качество JPEG
+          <select id="quality">
+            <option value="0.7">экономное</option>
+            <option value="0.82">обычное</option>
+            <option value="0.9">высокое</option>
+          </select>
+        </label>
+        <label>
+          Максимум кадров
+          <input id="maxFrames" type="number" min="10" max="2000" step="10" />
+        </label>
+      </div>
+      <label class="check">
+        <input id="dedupe" type="checkbox" />
+        <span>Пропускать одинаковые кадры (слайд без изменений)</span>
+      </label>
+    </details>
+
+    <p class="hint">
+      Оставьте вкладку с вебинаром открытой. Окно можно свернуть — захват продолжится.
+      По окончании нажмите «Остановить и собрать PDF», файл уйдёт в «Загрузки».
+    </p>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

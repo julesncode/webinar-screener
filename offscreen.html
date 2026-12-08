@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>Webinar → PDF: захват</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #111;
+      }
+      video,
+      canvas {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <video id="source" muted playsinline></video>
+    <canvas id="frame"></canvas>
+    <script type="module" src="offscreen.js"></script>
+  </body>
+</html>
